@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>⚡ СОБЕРИ ЦЕПЬ – ОЖИВИ ЗВУК! | Неон-колесо загадок</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body {
+            background: url('https://i.postimg.cc/06VzT4QH/your-image.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .game-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(5px);
+            border-radius: 100px;
+            padding: 30px 30px 50px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5), inset 0 0 30px rgba(0, 255, 255, 0.3);
+            border: 2px solid cyan;
+        }
+        .sound-toggle {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid cyan;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: cyan;
+            cursor: pointer;
+            z-index: 20;
+            backdrop-filter: blur(4px);
+        }
+        .sound-toggle:hover { background: rgba(0,255,255,0.3); }
+        .slogan-wrapper {
+            position: relative;
+            margin-bottom: 40px;
+            display: inline-block;
+            text-align: center;
+        }
+        .slogan {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #fff0b5;
+            text-shadow: 0 0 15px #ffaa33, 0 0 30px #ff5500, 0 0 45px #ff0077;
+            letter-spacing: 3px;
+            padding: 18px 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 90px;
+            border: 3px solid #ff44ff;
+            backdrop-filter: blur(4px);
+            white-space: nowrap;
+            animation: textNeon 1.5s infinite alternate;
+        }
+        @keyframes textNeon {
+            0% { text-shadow: 0 0 5px #ffaa33, 0 0 10px #ff5500; border-color: #ff44ff; }
+            100% { text-shadow: 0 0 25px #ffaa33, 0 0 50px #ff0077; border-color: cyan; }
+        }
+        .blinking-lights-slogan {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 98px;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .blink-led {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: #ff44ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px magenta;
+            animation: blinkNeon 0.4s infinite alternate;
+        }
+        @keyframes blinkNeon {
+            0% { opacity: 0.4; transform: scale(0.8); background-color: #ff44ff; box-shadow: 0 0 5px magenta; }
+            100% { opacity: 1; transform: scale(1.3); background-color: cyan; box-shadow: 0 0 20px cyan; }
+        }
+        .wheel-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0 30px;
+            position: relative;
+        }
+        .wheel-canvas-container {
+            position: relative;
+            display: inline-block;
+        }
+        canvas {
+            background: radial-gradient(circle at 30% 30%, #fff3cf, #f7e5b5);
+            border-radius: 50%;
+            display: block;
+            max-width: 100%;
+            height: auto;
+            cursor: pointer;
+            box-shadow: 0 0 0 10px cyan, 0 0 0 20px #ff44ff, 0 30px 50px black;
+            transition: 0.2s;
+            z-index: 5;
+            animation: borderNeon 1s infinite alternate;
+        }
+        @keyframes borderNeon {
+            0% { box-shadow: 0 0 0 8px cyan, 0 0 0 16px #ff44ff, 0 30px 40px black; }
+            100% { box-shadow: 0 0 0 14px #ff44ff, 0 0 0 24px cyan, 0 35px 55px black; }
+        }
+        .running-leds-circle {
+            position: absolute;
+            top: -25px;
+            left: -25px;
+            right: -25px;
+            bottom: -25px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 6;
+        }
+        .circle-led {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #ff44ff;
+            border-radius: 50%;
+            transition: 0.05s linear;
+            box-shadow: 0 0 10px magenta;
+        }
+        .spin-btn {
+            display: block;
+            margin: 25px auto 35px;
+            background: linear-gradient(135deg, #ffaa33, #ff44ff);
+            border: none;
+            font-size: 2.6rem;
+            font-weight: bold;
+            padding: 18px 70px;
+            border-radius: 120px;
+            border: 3px solid #fff0b0;
+            box-shadow: 0 10px 0 #b45f2b, 0 0 30px rgba(255, 68, 255, 0.8);
+            cursor: pointer;
+            transition: 0.07s linear;
+            color: #fff5e0;
+            text-shadow: 0 2px 0 #b45f2b;
+            letter-spacing: 3px;
+        }
+        .spin-btn:active { transform: translateY(8px); box-shadow: 0 2px 0 #b45f2b; }
+        .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .progress-area {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 25px 0 20px;
+        }
+        .badge {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #1f3a4b;
+            border: 4px solid #0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #e0f0ff;
+            box-shadow: 0 0 15px cyan;
+            backdrop-filter: blur(2px);
+        }
+        .badge.solved {
+            background: radial-gradient(circle, #ffaa33, #ff44ff);
+            border-color: gold;
+            color: #1f2f1c;
+            box-shadow: 0 0 35px #ffaa33;
+            transform: scale(1.08);
+        }
+        .tips-wrapper {
+            margin-top: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .tips-list {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 70px;
+            padding: 22px 35px;
+            color: #fff0c0;
+            font-size: 1.6rem;
+            text-align: center;
+            border: 3px solid cyan;
+            backdrop-filter: blur(8px);
+            width: auto;
+            min-width: 300px;
+            max-width: 90%;
+            line-height: 1.5;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #ccffff;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px cyan;
+        }
+        .new-game-btn {
+            background: linear-gradient(135deg, #ffaa33, #ff44ff);
+            border: none;
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 14px 50px;
+            border-radius: 70px;
+            border: 2px solid #fff0b0;
+            box-shadow: 0 6px 0 #b45f2b;
+            cursor: pointer;
+            transition: 0.07s linear;
+            color: #2f2b1f;
+            margin-top: 25px;
+            display: inline-block;
+        }
+        .new-game-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b45f2b; }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .riddle-card {
+            background: #1a2a35;
+            max-width: 950px;
+            width: 90%;
+            padding: 45px 40px;
+            border-radius: 100px;
+            text-align: center;
+            border: 4px solid #ff44ff;
+            box-shadow: 0 0 70px cyan, inset 0 0 30px rgba(0,255,255,0.3);
+        }
+        .riddle-card h3 { font-size: 3rem; color: #ffdd88; text-shadow: 0 0 15px #ffaa33; }
+        .riddle-text {
+            font-size: 2.2rem;
+            background: #0f1f2a;
+            padding: 40px;
+            border-radius: 80px;
+            margin: 30px 0;
+            color: #f0f9ff;
+            border: 2px solid cyan;
+        }
+        .answer-area {
+            font-size: 2rem;
+            background: #1a2f3a;
+            border-radius: 70px;
+            padding: 25px;
+            margin: 25px 0;
+            white-space: pre-line;
+            color: #dafff0;
+        }
+        .button-group {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        .btn-correct, .btn-wrong, .btn-back {
+            font-size: 1.9rem;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 80px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.07s linear;
+            box-shadow: 0 6px 0 #2a5f6e;
+        }
+        .btn-correct { background: #3aa873; color: white; }
+        .btn-wrong { background: #c73d2b; color: white; }
+        .btn-back { background: #ffaa33; color: #1a2a1a; }
+        .final-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 6000;
+            text-align: center;
+        }
+        .final-message {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #ffdd88;
+            text-shadow: 0 0 20px #ffaa33, 0 0 40px #ff5500, 0 0 60px #ff0077;
+            padding: 30px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 100px;
+            border: 4px solid gold;
+            animation: pulseFinal 0.8s infinite ease-in-out;
+            max-width: 90%;
+        }
+        @keyframes pulseFinal {
+            0% { transform: scale(0.98); opacity: 0.95; text-shadow: 0 0 20px #ffaa33; }
+            50% { transform: scale(1.08); opacity: 1; text-shadow: 0 0 45px #ffaa33, 0 0 70px #ff0077; }
+            100% { transform: scale(0.98); opacity: 0.95; text-shadow: 0 0 20px #ffaa33; }
+        }
+        .final-image-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .final-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 30px;
+            box-shadow: 0 0 40px cyan;
+            animation: bounce 0.8s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-20px); }
+        }
+        .firework-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 7000;
+        }
+        .firework-particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffaa33, #ff44ff, #00ffff);
+            box-shadow: 0 0 20px currentColor;
+            animation: explodeParticle 1.2s ease-out forwards;
+        }
+        @keyframes explodeParticle {
+            0% { transform: scale(0.2); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.9; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="sound-toggle" id="soundToggleBtn">🔊 ЗВУК ВКЛ</div>
+    <div class="slogan-wrapper">
+        <div class="slogan">⚡ СОБЕРИ ЦЕПЬ – ОЖИВИ ЗВУК! ⚡</div>
+        <div class="blinking-lights-slogan" id="blinkSlogan"></div>
+    </div>
+
+    <div class="wheel-wrapper">
+        <div class="wheel-canvas-container">
+            <canvas id="wheelCanvas" width="620" height="620" style="width:100%; height:auto; max-width:620px; aspect-ratio:1/1"></canvas>
+            <div class="running-leds-circle" id="runningLedsCircle"></div>
+        </div>
+    </div>
+    <button class="spin-btn" id="spinBtn">🎡 КРУТИТЬ КОЛЕСО 🎡</button>
+
+    <div class="progress-area" id="progressArea">
+        <div class="badge">1</div><div class="badge">2</div><div class="badge">3</div><div class="badge">4</div>
+    </div>
+
+    <div class="tips-wrapper">
+        <div class="tips-list" id="tipsContainer">💡 Здесь появятся ПОДСКАЗКИ для сборки электрической цепи</div>
+    </div>
+    <div id="newGameButtonContainer" style="text-align: center; margin-top: 15px;"></div>
+    <footer>🎤 Ведущий: слушай ответ ученика, нажимай ПРАВИЛЬНО / НЕПРАВИЛЬНО</footer>
+</div>
+
+<div id="riddleOverlay" class="overlay">
+    <div class="riddle-card">
+        <h3>❓ ЗАГАДКА ЭНЕРГИИ ❓</h3>
+        <div class="riddle-text" id="riddleQuestion"></div>
+        <div class="answer-area" id="answerReveal"></div>
+        <div class="button-group">
+            <button class="btn-correct" id="correctAnswerBtn">✅ ПРАВИЛЬНО</button>
+            <button class="btn-wrong" id="wrongAnswerBtn">❌ НЕПРАВИЛЬНО</button>
+            <button class="btn-back" id="backToWheelBtn">🔙 НАЗАД К КОЛЕСУ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // ЗВУКИ
+    // --------------------------------------------------------------
+    let audioCtx = null;
+    let soundEnabled = true;
+    let spinAudio = null;               // звук вращения
+    let millionaireAudio = null;        // музыка "Кто хочет стать миллионером?"
+    let hintMusicAudio = null;          // музыка для подсказок после правильного ответа
+    let applauseAudio = null;           // аплодисменты (финальные фанфары)
+    let backgroundMusic = null;         // фоновая музыка (постоянно, кроме моментов вращения и загадки)
+    let interactionHappened = false;    // флаг для первого взаимодействия
+
+    function initAudio() {
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // Предзагружаем внешние звуки
+        spinAudio = new Audio('https://archive.org/download/wheel-of-fortune_202604/wheel-of-fortune.mp3');
+        spinAudio.load();
+        millionaireAudio = new Audio('https://archive.org/download/video-project_20260408/Video%20Project.m4a');
+        millionaireAudio.loop = true;
+        millionaireAudio.load();
+        hintMusicAudio = new Audio('https://archive.org/download/8597bb-02c-2b-2555/8597bb02c2b2555.mp3');
+        hintMusicAudio.load();
+        applauseAudio = new Audio('https://archive.org/download/aplodismenty-aplodismenty/aplodismenty-aplodismenty.mp3');
+        applauseAudio.load();
+        backgroundMusic = new Audio('https://archive.org/download/ce8e6287c767e45_202604/ce8e6287c767e45.mp3');
+        backgroundMusic.loop = true;
+        backgroundMusic.load();
+    }
+
+    // Запуск фоновой музыки (только если звук включен и нет активной загадки/вращения)
+    function startBackgroundMusic() {
+        if (!soundEnabled) return;
+        if (!backgroundMusic) {
+            backgroundMusic = new Audio('https://archive.org/download/ce8e6287c767e45_202604/ce8e6287c767e45.mp3');
+            backgroundMusic.loop = true;
+            backgroundMusic.load();
+        }
+        // Если игра уже закончена (solvedCount >= 4) – не запускаем фоновую, там будет финальная картинка
+        if (solvedCount >= 4) return;
+        // Если открыто окно загадки или идёт вращение – не запускаем
+        if (overlayDiv.classList.contains('active') || isSpinning) return;
+        backgroundMusic.currentTime = 0;
+        backgroundMusic.play().catch(e => console.log('Background music play error:', e));
+    }
+
+    function stopBackgroundMusic() {
+        if (backgroundMusic) {
+            backgroundMusic.pause();
+            backgroundMusic.currentTime = 0;
+        }
+    }
+
+    function playSpinSound() {
+        if (!soundEnabled) return;
+        if (!spinAudio) {
+            spinAudio = new Audio('https://archive.org/download/wheel-of-fortune_202604/wheel-of-fortune.mp3');
+            spinAudio.load();
+        }
+        spinAudio.currentTime = 0;
+        spinAudio.play().catch(e => console.log('Spin sound error:', e));
+    }
+
+    function startMusic() {
+        if (!soundEnabled) return;
+        if (!millionaireAudio) {
+            millionaireAudio = new Audio('https://archive.org/download/video-project_20260408/Video%20Project.m4a');
+            millionaireAudio.loop = true;
+            millionaireAudio.load();
+        }
+        millionaireAudio.currentTime = 0;
+        millionaireAudio.play().catch(e => console.log('Music play error:', e));
+    }
+
+    function stopMusic() {
+        if (millionaireAudio) {
+            millionaireAudio.pause();
+            millionaireAudio.currentTime = 0;
+        }
+    }
+
+    function startHintMusic() {
+        if (!soundEnabled) return;
+        if (!hintMusicAudio) {
+            hintMusicAudio = new Audio('https://archive.org/download/8597bb-02c-2b-2555/8597bb02c2b2555.mp3');
+            hintMusicAudio.load();
+        }
+        hintMusicAudio.currentTime = 0;
+        hintMusicAudio.play().catch(e => console.log('Hint music error:', e));
+    }
+
+    function stopHintMusic() {
+        if (hintMusicAudio) {
+            hintMusicAudio.pause();
+            hintMusicAudio.currentTime = 0;
+        }
+    }
+
+    function playApplause() {
+        if (!soundEnabled) return;
+        if (!applauseAudio) {
+            applauseAudio = new Audio('https://archive.org/download/aplodismenty-aplodismenty/aplodismenty-aplodismenty.mp3');
+            applauseAudio.load();
+        }
+        applauseAudio.currentTime = 0;
+        applauseAudio.play().catch(e => console.log('Applause error:', e));
+    }
+
+    function playWrongSound() {
+        if (!soundEnabled) return;
+        if (!audioCtx) initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.value = 220;
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+        osc.start();
+        osc.stop(now + 0.4);
+    }
+
+    // --------------------------------------------------------------
+    // ОСТАЛЬНАЯ ЛОГИКА ИГРЫ
+    // --------------------------------------------------------------
+    const riddlesDB = [
+        { text: "Что сырым не едят, а сварят — выбросят?", answer: "Лавровый лист", category: "red" },
+        { text: "Может ли страус назвать себя птицей?", answer: "Нет, он не умеет говорить", category: "black" },
+        { text: "Что не вместится даже в самую большую кастрюлю?", answer: "Её крышка", category: "blue" },
+        { text: "Не живое, а на всех языках говорит.", answer: "Эхо", category: "yellow" },
+        { text: "Как далеко в глубь леса может забежать заяц?", answer: "До середины, дальше он выбегает", category: "red" },
+        { text: "Как каплю превратить в цаплю?", answer: "Заменить букву К на Ц", category: "black" },
+        { text: "Что нужно делать, когда видишь зелёного человечка?", answer: "Переходить дорогу", category: "blue" },
+        { text: "Какой знак поставить между 6 и 7, чтобы результат был меньше 7 и больше 6?", answer: "Запятую (6,7)", category: "yellow" },
+        { text: "В каком месяце болтливая девочка говорит меньше всего?", answer: "В феврале (он короче)", category: "red" },
+        { text: "Сколько животных взял Моисей в свой ковчег?", answer: "Нисколько (Ной строил ковчег)", category: "black" },
+        { text: "Что можно видеть с закрытыми глазами?", answer: "Сон", category: "blue" },
+        { text: "Что становится больше, если перевернуть?", answer: "Цифра 6", category: "yellow" },
+        { text: "Что принадлежит вам, но другие пользуются чаще?", answer: "Имя", category: "red" },
+        { text: "Каких камней нет в море?", answer: "Сухих", category: "black" },
+        { text: "Что имеет голову, но не имеет мозгов?", answer: "Лук, чеснок", category: "blue" },
+        { text: "Что становится мокрым, пока сушит?", answer: "Полотенце", category: "yellow" },
+        { text: "Без рук, без ног, а ворота открывает?", answer: "Ветер", category: "red" },
+        { text: "Что можно приготовить, но нельзя съесть?", answer: "Уроки", category: "black" },
+        { text: "Висит груша — нельзя скушать?", answer: "Лампочка", category: "blue" },
+        { text: "Зимой и летом одним цветом?", answer: "Ёлка", category: "yellow" },
+        { text: "Утром на четырёх, днём на двух, вечером на трёх?", answer: "Человек", category: "red" },
+        { text: "Чем больше из неё берёшь, тем больше становится?", answer: "Яма", category: "black" },
+        { text: "Не лает, не кусает, а в дом не пускает?", answer: "Замок", category: "blue" },
+        { text: "Без окон, без дверей — полна горница людей?", answer: "Огурец", category: "yellow" },
+        { text: "Сидит дед во сто шуб одет, кто его раздевает — слёзы проливает?", answer: "Лук", category: "red" },
+        { text: "Что у человека под ногами, когда он идёт по мосту?", answer: "Подошва обуви", category: "black" },
+        { text: "Что завязать можно, но развязать нельзя?", answer: "Разговор", category: "blue" },
+        { text: "Что бросают, когда нуждаются, поднимают, когда не нужно?", answer: "Якорь", category: "yellow" },
+        { text: "Что всегда идёт, но с места не сойдёт?", answer: "Часы", category: "red" },
+        { text: "Какая нота не нужна для компота?", answer: "Соль", category: "black" },
+        { text: "С какой птицы нужно ощипать перья, чтобы получить утро, день, вечер, ночь?", answer: "С утки (сутки)", category: "blue" },
+        { text: "Что не имеет длины, ширины, глубины, но измеряется временем?", answer: "Жизнь", category: "yellow" },
+        { text: "Что можно потерять, но вернуть невозможно?", answer: "Время", category: "red" },
+        { text: "Самый короткий месяц?", answer: "Май (три буквы)", category: "black" },
+        { text: "Что можно сломать, даже не прикасаясь?", answer: "Обещание", category: "blue" },
+        { text: "Из какой посуды невозможно поесть?", answer: "Из пустой", category: "yellow" },
+        { text: "Что у коровы впереди, а у быка сзади?", answer: "Буква К", category: "red" },
+        { text: "Что идёт то в гору, то с горы, но на месте остаётся?", answer: "Дорога", category: "black" },
+        { text: "Что делает сторож, когда у него на шапке сидит воробей?", answer: "Спит", category: "blue" },
+        { text: "Что можно снять с горящей спички?", answer: "Тень", category: "yellow" },
+        { text: "Кто говорит на всех языках?", answer: "Эхо", category: "red" },
+        { text: "Кто с рогами, но не бык, и хвост с кисточкой?", answer: "Кошка", category: "black" },
+        { text: "Что можно найти в середине Волги?", answer: "Букву Л", category: "blue" },
+        { text: "Что не имеет начала и конца?", answer: "Круг", category: "yellow" },
+        { text: "Как написать «сухая трава» четырьмя буквами?", answer: "Сено", category: "red" },
+        { text: "Что у человека одно, у вороны два, у медведя ни одного?", answer: "Буква О", category: "black" },
+        { text: "Что можно держать, но нельзя трогать?", answer: "Слово", category: "blue" },
+        { text: "Что у зайца позади, а у цапли спереди?", answer: "Буква Ц", category: "yellow" },
+        { text: "Какое слово всегда звучит неверно?", answer: "Неверно", category: "black" }
+    ];
+
+    const allTips = [
+        "🔴 Соедини КРАСНЫЕ кружочки ЖЁЛТЫМ проводом",
+        "🔵 СИНИЙ и ЖЁЛТЫЙ кружок соедини ЗЕЛЁНЫМ проводом",
+        "⚪ БЕЛЫЕ кружочки соедини СИНИМ проводом",
+        "🟡 Из ЖЁЛТОГО кружочка выведи КРАСНЫЙ провод",
+        "🟢 ЗЕЛЁНЫЕ кружочки соедини БЕЛЫМ проводом",
+        "⚫ ЧЁРНЫЙ и ЖЁЛТЫЙ кружочек соедини ЧЁРНЫМ проводом"
+    ];
+
+    let tipsGiven = [];
+    let solvedCount = 0;
+    let solvedCategories = { red: false, black: false, blue: false, yellow: false };
+    let currentRiddleObj = null;
+    let wheelSegments = [];
+    let wheelAngle = 0;
+    let isSpinning = false;
+    let timeoutId = null;
+    let isAnswerLocked = false;
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const overlayDiv = document.getElementById("riddleOverlay");
+    const riddleQuestionDiv = document.getElementById("riddleQuestion");
+    const answerRevealDiv = document.getElementById("answerReveal");
+    const tipsContainer = document.getElementById("tipsContainer");
+    const badges = document.querySelectorAll(".badge");
+    const backBtn = document.getElementById("backToWheelBtn");
+    const correctBtn = document.getElementById("correctAnswerBtn");
+    const wrongBtn = document.getElementById("wrongAnswerBtn");
+    const runningLedsCircle = document.getElementById("runningLedsCircle");
+    const newGameContainer = document.getElementById("newGameButtonContainer");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+
+    soundToggleBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? "🔊 ЗВУК ВКЛ" : "🔇 ЗВУК ВЫКЛ";
+        if (!soundEnabled) {
+            stopBackgroundMusic();
+            stopMusic();
+            stopHintMusic();
+            if (applauseAudio) { applauseAudio.pause(); applauseAudio.currentTime = 0; }
+            if (spinAudio) { spinAudio.pause(); spinAudio.currentTime = 0; }
+        } else {
+            // Если звук включили и игра не в активной фазе – запускаем фон
+            if (!overlayDiv.classList.contains('active') && !isSpinning && solvedCount < 4) {
+                startBackgroundMusic();
+            }
+        }
+    });
+
+    function createBlinkingSlogan() {
+        const container = document.getElementById("blinkSlogan");
+        if (!container) return;
+        container.innerHTML = '';
+        const wrapper = document.querySelector('.slogan-wrapper');
+        const rect = wrapper.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        const step = 28;
+        const positions = [];
+        for (let x = 10; x < width - 10; x += step) positions.push({x, y: -6});
+        for (let x = 10; x < width - 10; x += step) positions.push({x, y: height - 14});
+        for (let y = 14; y < height - 14; y += step) positions.push({x: -6, y});
+        for (let y = 14; y < height - 14; y += step) positions.push({x: width - 14, y});
+        positions.forEach(pos => {
+            const led = document.createElement('div');
+            led.className = 'blink-led';
+            led.style.left = pos.x + 'px';
+            led.style.top = pos.y + 'px';
+            container.appendChild(led);
+        });
+    }
+
+    let circleLeds = [];
+    let ledInterval = null;
+    let currentLedPos = 0;
+    const LED_COUNT = 36;
+    const ACTIVE_LEDS = 6;
+
+    function createCircleLeds() {
+        if (!runningLedsCircle) return;
+        runningLedsCircle.innerHTML = '';
+        circleLeds = [];
+        const container = document.querySelector('.wheel-canvas-container');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const radius = rect.width / 2 + 22;
+        for (let i = 0; i < LED_COUNT; i++) {
+            const angle = (i / LED_COUNT) * Math.PI * 2;
+            const x = centerX + radius * Math.cos(angle);
+            const y = centerY + radius * Math.sin(angle);
+            const led = document.createElement('div');
+            led.className = 'circle-led';
+            led.style.left = (x - 12) + 'px';
+            led.style.top = (y - 12) + 'px';
+            led.style.backgroundColor = '#ff44ff';
+            led.style.opacity = '0.2';
+            runningLedsCircle.appendChild(led);
+            circleLeds.push(led);
+        }
+    }
+
+    function startCircleLeds() {
+        if (ledInterval) clearInterval(ledInterval);
+        if (circleLeds.length === 0) return;
+        currentLedPos = 0;
+        ledInterval = setInterval(() => {
+            for (let i = 0; i < circleLeds.length; i++) {
+                circleLeds[i].style.opacity = '0.2';
+                circleLeds[i].style.backgroundColor = '#ff44ff';
+                circleLeds[i].style.boxShadow = 'none';
+            }
+            for (let i = 0; i < ACTIVE_LEDS; i++) {
+                const idx = (currentLedPos + i) % circleLeds.length;
+                circleLeds[idx].style.opacity = '1';
+                circleLeds[idx].style.backgroundColor = '#ffff66';
+                circleLeds[idx].style.boxShadow = '0 0 20px gold';
+            }
+            currentLedPos = (currentLedPos + 1) % circleLeds.length;
+        }, 70);
+    }
+
+    function refreshWheelSegmentsAfterCorrect(categoryToRemove) {
+        wheelSegments = wheelSegments.filter(seg => seg.category !== categoryToRemove);
+        const remainingCategories = Object.keys(solvedCategories).filter(c => !solvedCategories[c]);
+        if (remainingCategories.length > 0 && wheelSegments.length < 8) {
+            const available = riddlesDB.filter(r => remainingCategories.includes(r.category) && !wheelSegments.includes(r));
+            for (let i = available.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [available[i], available[j]] = [available[j], available[i]];
+            }
+            const needed = 8 - wheelSegments.length;
+            const toAdd = available.slice(0, needed);
+            wheelSegments.push(...toAdd);
+        }
+        drawWheel();
+    }
+
+    function drawWheel() {
+        if (!ctx) return;
+        const w = canvas.width, h = canvas.height;
+        const centerX = w/2, centerY = h/2;
+        const radius = w/2 - 20;
+        const angleStep = (Math.PI * 2) / (wheelSegments.length || 1);
+        ctx.clearRect(0, 0, w, h);
+        if (wheelSegments.length === 0) {
+            ctx.fillStyle = "#ffdd99";
+            ctx.font = "bold 36px sans-serif";
+            ctx.fillText("ПОБЕДА!", centerX-80, centerY);
+            return;
+        }
+        for (let i = 0; i < wheelSegments.length; i++) {
+            const start = i * angleStep + wheelAngle;
+            const end = start + angleStep;
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, start, end);
+            const colors = ["#FF3366", "#2C2C2C", "#3399FF", "#FFCC00", "#FF6600", "#33FF66", "#CC33FF", "#FF9933"];
+            ctx.fillStyle = colors[i % colors.length];
+            ctx.fill();
+            ctx.strokeStyle = "#FFEAA0";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(start + angleStep/2);
+            ctx.font = "44px 'Segoe UI Emoji'";
+            ctx.fillStyle = "white";
+            ctx.shadowBlur = 5;
+            ctx.fillText(["🔴","⚫","🔵","🟡","🟢","⚪","🟠","🔘"][i%8], radius*0.6, 32);
+            ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 55, 0, 2*Math.PI);
+        ctx.fillStyle = "#ffdd99";
+        ctx.fill();
+    }
+
+    function setSpinButtonEnabled(enabled) { spinBtn.disabled = !enabled; }
+
+    function spinWheel() {
+        if (isSpinning || solvedCount >= 4) return;
+        if (wheelSegments.length === 0) return;
+        setSpinButtonEnabled(false);
+        // Останавливаем фоновую музыку перед вращением
+        stopBackgroundMusic();
+        playSpinSound();
+        const spinDelta = 7200 + Math.random() * 5000;
+        const startAngle = wheelAngle;
+        const targetAngle = startAngle + (spinDelta * Math.PI/180);
+        const duration = 5000;
+        const startTime = performance.now();
+        isSpinning = true;
+
+        function animate(now) {
+            const elapsed = now - startTime;
+            let t = Math.min(1, elapsed / duration);
+            const easeOut = 1 - Math.pow(1-t, 4);
+            const curAngle = startAngle + (targetAngle - startAngle) * easeOut;
+            wheelAngle = curAngle % (Math.PI*2);
+            drawWheel();
+            if (t < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                const angleStep = (Math.PI*2)/wheelSegments.length;
+                let pointerAngle = (Math.PI*2 - wheelAngle) % (Math.PI*2);
+                let idx = Math.floor(pointerAngle / angleStep) % wheelSegments.length;
+                if (idx < 0) idx = 0;
+                const selected = wheelSegments[idx];
+                isSpinning = false;
+                setSpinButtonEnabled(true);
+                showRiddleModal(selected);
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    function showRiddleModal(riddle) {
+        if (solvedCount >= 4) return;
+        if (timeoutId) clearTimeout(timeoutId);
+        currentRiddleObj = riddle;
+        riddleQuestionDiv.innerText = riddle.text;
+        answerRevealDiv.innerHTML = "";
+        overlayDiv.classList.add("active");
+        setSpinButtonEnabled(false);
+        isAnswerLocked = false;
+        correctBtn.disabled = false;
+        wrongBtn.disabled = false;
+        // Запускаем музыку миллионера
+        startMusic();
+    }
+
+    function closeModal() {
+        overlayDiv.classList.remove("active");
+        if (timeoutId) clearTimeout(timeoutId);
+        currentRiddleObj = null;
+        setSpinButtonEnabled(true);
+        isAnswerLocked = false;
+        correctBtn.disabled = false;
+        wrongBtn.disabled = false;
+        stopMusic();
+        stopHintMusic();
+        // Если игра не закончена, запускаем фоновую музыку
+        if (solvedCount < 4) {
+            startBackgroundMusic();
+        }
+    }
+
+    function getFreshTip() {
+        const available = allTips.filter(t => !tipsGiven.includes(t));
+        if (available.length === 0) return allTips[Math.floor(Math.random() * allTips.length)];
+        const newTip = available[0];
+        tipsGiven.push(newTip);
+        return newTip;
+    }
+
+    function updateUI() {
+        for (let i=0; i<badges.length; i++) {
+            if (i < solvedCount) badges[i].classList.add("solved");
+            else badges[i].classList.remove("solved");
+        }
+        if (tipsGiven.length === 0) tipsContainer.innerHTML = "💡 Здесь будут подсказки для сборки электрической цепи...";
+        else tipsContainer.innerHTML = "⚡ ПОДСКАЗКИ ДЛЯ ЦЕПИ:<br> • " + tipsGiven.join("<br> • ");
+    }
+
+    let fireworkLayer = null;
+    function ensureFireworkLayer() {
+        if (!fireworkLayer) {
+            fireworkLayer = document.createElement('div');
+            fireworkLayer.className = 'firework-layer';
+            document.body.appendChild(fireworkLayer);
+        }
+        return fireworkLayer;
+    }
+
+    function startFirework(duration = 15000) {
+        const layer = ensureFireworkLayer();
+        const interval = setInterval(() => {
+            const count = Math.floor(Math.random() * 15) + 8;
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-particle';
+                const left = Math.random() * window.innerWidth;
+                const top = Math.random() * window.innerHeight;
+                particle.style.left = left + 'px';
+                particle.style.top = top + 'px';
+                const hue = Math.random() * 360;
+                particle.style.background = `radial-gradient(circle, hsl(${hue}, 100%, 60%), hsl(${hue + 40}, 100%, 50%))`;
+                particle.style.boxShadow = `0 0 15px hsl(${hue}, 100%, 60%)`;
+                layer.appendChild(particle);
+                setTimeout(() => particle.remove(), 1200);
+            }
+        }, 100);
+        setTimeout(() => clearInterval(interval), duration);
+    }
+
+    function showFinalAnimation() {
+        const existing = document.querySelector('.final-overlay');
+        if (existing) existing.remove();
+        const finalDiv = document.createElement('div');
+        finalDiv.className = 'final-overlay';
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'final-message';
+        msgDiv.innerHTML = '🎉 Молодец, подключай сеть! 🎉';
+        finalDiv.appendChild(msgDiv);
+        document.body.appendChild(finalDiv);
+        playApplause();
+        startFirework(15000);
+        // Запускаем фоновую музыку (она будет играть вместе с аплодисментами, но можно и без дубляжа)
+        if (soundEnabled) {
+            if (backgroundMusic) {
+                backgroundMusic.currentTime = 0;
+                backgroundMusic.play().catch(e => console.log('Background music in final error:', e));
+            }
+        }
+        setTimeout(() => {
+            msgDiv.remove();
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'final-image-container';
+            const img = document.createElement('img');
+            img.src = 'https://i.postimg.cc/3NcdZrZ6/Snegopad-i-kot-s-sigaretoj.png';
+            img.className = 'final-image';
+            imgContainer.appendChild(img);
+            finalDiv.appendChild(imgContainer);
+            const newGameBtnFinal = document.createElement('button');
+            newGameBtnFinal.className = 'new-game-btn';
+            newGameBtnFinal.textContent = '🎮 НОВАЯ ИГРА';
+            newGameBtnFinal.style.position = 'absolute';
+            newGameBtnFinal.style.bottom = '10%';
+            newGameBtnFinal.style.left = '50%';
+            newGameBtnFinal.style.transform = 'translateX(-50%)';
+            newGameBtnFinal.style.zIndex = '6001';
+            newGameBtnFinal.addEventListener('click', () => {
+                finalDiv.remove();
+                resetGame();
+                newGameContainer.innerHTML = '';
+            });
+            finalDiv.appendChild(newGameBtnFinal);
+        }, 15000);
+    }
+
+    function onCorrect() {
+        if (!currentRiddleObj) return;
+        if (isAnswerLocked) return;
+        isAnswerLocked = true;
+        correctBtn.disabled = true;
+        wrongBtn.disabled = true;
+
+        const cat = currentRiddleObj.category;
+        if (solvedCategories[cat]) {
+            closeModal();
+            return;
+        }
+        solvedCategories[cat] = true;
+        solvedCount++;
+        answerRevealDiv.innerHTML = `✅ Правильно! Ответ: ${currentRiddleObj.answer}`;
+        let support = "";
+        if (solvedCount === 1) support = "🎉 Заветный гудок уже близко! Молодец!";
+        else if (solvedCount === 2) support = "⚡ Ты всё ближе к сигналу! Потрясающе!";
+        else if (solvedCount === 3) support = "🎯 Ещё одна загадка — и услышишь гудок! Так держать!";
+        else if (solvedCount === 4) support = "🎉 Молодец, подключай сеть!";
+
+        let tipsToGive = 0;
+        if (solvedCount === 1) tipsToGive = 2;
+        else if (solvedCount === 2) tipsToGive = 2;
+        else if (solvedCount === 3) tipsToGive = 1;
+        else if (solvedCount === 4) tipsToGive = 0;
+
+        let tipBlock = "";
+        if (tipsToGive > 0) {
+            let tipLines = [];
+            for (let i=0; i<tipsToGive; i++) tipLines.push(getFreshTip());
+            tipBlock = "<br><br>🔌 ПОДСКАЗКИ ПО ЦЕПИ:<br>• " + tipLines.join("<br>• ");
+        }
+        answerRevealDiv.innerHTML += `<br><br>✨ ${support} ✨${tipBlock}`;
+        updateUI();
+
+        stopMusic(); // останавливаем музыку миллионера
+        startHintMusic(); // запускаем музыку для подсказок
+
+        if (timeoutId) clearTimeout(timeoutId);
+        
+        if (solvedCount >= 4) {
+            stopHintMusic();
+            showFinalAnimation();
+            setSpinButtonEnabled(false);
+            tipsContainer.innerHTML += "<br><br>✨✨ ЦЕПЬ ГОТОВА! ЖМИ НА КНОПКУ МАКЕТА ✨✨";
+            wheelSegments = [];
+            drawWheel();
+            overlayDiv.classList.remove("active");
+            currentRiddleObj = null;
+            timeoutId = null;
+            setSpinButtonEnabled(true);
+            isAnswerLocked = false;
+            correctBtn.disabled = false;
+            wrongBtn.disabled = false;
+        } else {
+            refreshWheelSegmentsAfterCorrect(cat);
+            timeoutId = setTimeout(() => {
+                overlayDiv.classList.remove("active");
+                currentRiddleObj = null;
+                timeoutId = null;
+                setSpinButtonEnabled(true);
+                isAnswerLocked = false;
+                correctBtn.disabled = false;
+                wrongBtn.disabled = false;
+                stopHintMusic();
+                // После закрытия окна запускаем фоновую музыку
+                startBackgroundMusic();
+            }, 13000);
+        }
+    }
+
+    function onWrong() {
+        if (!currentRiddleObj) return;
+        if (isAnswerLocked) return;
+        isAnswerLocked = true;
+        correctBtn.disabled = true;
+        wrongBtn.disabled = true;
+
+        answerRevealDiv.innerHTML = `❌ Неправильно... Ответ: ${currentRiddleObj.answer}<br>😊 Ничего страшного! Попытайся ещё раз! Крути колесо заново!`;
+        playWrongSound();
+        stopMusic();
+        if (timeoutId) clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+            overlayDiv.classList.remove("active");
+            currentRiddleObj = null;
+            timeoutId = null;
+            setSpinButtonEnabled(true);
+            isAnswerLocked = false;
+            correctBtn.disabled = false;
+            wrongBtn.disabled = false;
+            startBackgroundMusic();
+        }, 13000);
+    }
+
+    function resetGame() {
+        solvedCount = 0;
+        solvedCategories = { red: false, black: false, blue: false, yellow: false };
+        tipsGiven = [];
+        const shuffledAll = [...riddlesDB];
+        for (let i = shuffledAll.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffledAll[i], shuffledAll[j]] = [shuffledAll[j], shuffledAll[i]];
+        }
+        wheelSegments = shuffledAll.slice(0, 8);
+        drawWheel();
+        updateUI();
+        setSpinButtonEnabled(true);
+        closeModal();
+        if (timeoutId) clearTimeout(timeoutId);
+        isAnswerLocked = false;
+        correctBtn.disabled = false;
+        wrongBtn.disabled = false;
+        const finalLayer = document.querySelector('.final-overlay');
+        if (finalLayer) finalLayer.remove();
+        if (fireworkLayer) fireworkLayer.innerHTML = '';
+        newGameContainer.innerHTML = '';
+        stopHintMusic();
+        stopMusic();
+        // Запускаем фоновую музыку заново
+        startBackgroundMusic();
+    }
+
+    // Обработчик первого взаимодействия для запуска фоновой музыки (обход автоблокировки)
+    function enableAudioOnFirstInteraction() {
+        if (interactionHappened) return;
+        interactionHappened = true;
+        initAudio();
+        // Пытаемся запустить фоновую музыку
+        startBackgroundMusic();
+        // Удаляем обработчики после первого клика
+        document.removeEventListener('click', enableAudioOnFirstInteraction);
+        document.removeEventListener('touchstart', enableAudioOnFirstInteraction);
+    }
+    document.addEventListener('click', enableAudioOnFirstInteraction);
+    document.addEventListener('touchstart', enableAudioOnFirstInteraction);
+
+    spinBtn.addEventListener("click", () => { if (solvedCount < 4 && !isSpinning && !spinBtn.disabled) spinWheel(); });
+    correctBtn.addEventListener("click", onCorrect);
+    wrongBtn.addEventListener("click", onWrong);
+    backBtn.addEventListener("click", closeModal);
+    window.addEventListener('load', () => { initAudio(); });
+
+    resetGame();
+    window.addEventListener('resize', () => {
+        createCircleLeds();
+        startCircleLeds();
+        createBlinkingSlogan();
+    });
+    setTimeout(() => {
+        createCircleLeds();
+        startCircleLeds();
+        createBlinkingSlogan();
+    }, 200);
+</script>
+</body>
+</html>
